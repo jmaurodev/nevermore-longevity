@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/* Follows the system setting: there is no theme switch, so no .dark class. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+/* The variants the shadcn/ui components here use, from shadcn/tailwind.css (MIT). */
+@custom-variant data-checked {
+  &:where([data-state="checked"]) {
+    @slot;
+  }
+}
+@custom-variant data-unchecked {
+  &:where([data-state="unchecked"]) {
+    @slot;
+  }
+}
+@custom-variant data-horizontal {
+  &:where([data-orientation="horizontal"]) {
+    @slot;
+  }
+}
+@custom-variant data-vertical {
+  &:where([data-orientation="vertical"]) {
+    @slot;
+  }
+}
+
+/* 60% light neutral (background, card), 30% ink and quiet surfaces (foreground, muted, border)
+   and 10% blue (primary, secondary), only for what can be pressed, is chosen, or is ours.
+   The cream, ink, blues and green come from ethchiangmai.com. */
+:root {
+  color-scheme: light dark;
+  --radius: 0.75rem;
+  --background: #fdf9f5;
+  --foreground: #0d0918;
+  --card: #ffffff;
+  --card-foreground: #0d0918;
+  --primary: #0536b6;
+  --primary-foreground: #ffffff;
+  --secondary: #e6edfa;
+  --secondary-foreground: #0d0918;
+  --muted: #f6f1ec;
+  --muted-foreground: #5d5a66;
+  --destructive: #b3202f;
+  --success: #01734f;
+  --border: #e9e2db;
+  --input: #8a8580;
+  --ring: #4068ff;
+  /* Only for charts. Checked for colour blindness on the card colour. */
+  --chart-hit: #4068ff;
+  --chart-miss: #c98a12;
+  /* One hue for a heat map, from none to most. */
+  --heat-0: #ece6e0;
+  --heat-1: #c3d3fb;
+  --heat-2: #91adf9;
+  --heat-3: #5c83f7;
+  --heat-4: #2a55dd;
+  --heat-5: #0536b6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0c0d12;
+    --foreground: #f7f3ef;
+    --card: #15171e;
+    --card-foreground: #f7f3ef;
+    --primary: #8fd3ff;
+    --primary-foreground: #0c0d12;
+    --secondary: #1d2c47;
+    --secondary-foreground: #f7f3ef;
+    --muted: #1f222b;
+    --muted-foreground: #a9adb8;
+    --destructive: #ff9a9a;
+    --success: #7fd9ab;
+    --border: #2b2f3a;
+    --input: #737986;
+    --ring: #8fd3ff;
+    --chart-hit: #5d7ef9;
+    --chart-miss: #c98a12;
+    /* One hue for a heat map, from none to most. */
+    --heat-0: #2b2f3a;
+    --heat-1: #23428a;
+    --heat-2: #2f5fc4;
+    --heat-3: #4f86ee;
+    --heat-4: #7bb0fb;
+    --heat-5: #b5e0ff;
+  }
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-hit: var(--chart-hit);
+  --color-chart-miss: var(--chart-miss);
+  --color-heat-0: var(--heat-0);
+  --color-heat-1: var(--heat-1);
+  --color-heat-2: var(--heat-2);
+  --color-heat-3: var(--heat-3);
+  --color-heat-4: var(--heat-4);
+  --color-heat-5: var(--heat-5);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  /* On phones a bar stays at the top: room for it when focus scrolls the page. */
+  html {
+    scroll-padding-top: 5rem;
+  }
+  /* System fonts: nothing to download, and they cover every script people write in. */
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+}

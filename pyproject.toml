@@ -1,0 +1,13 @@
+[project]
+name = "bachataa"
+version = "0.1.0"
+description = "Monorepo for the Nevermore chatbot"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["apps/*", "packages/*"]

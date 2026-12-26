@@ -1,0 +1,31 @@
+[project]
+name = "bachataa-whatsapp"
+version = "0.1.0"
+description = "WhatsApp connection for the Nevermore chatbot"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "aio-pika>=10.2.7",
+    "aiosqlite>=0.22.1",
+    "bachataa-agent",
+    "fastapi>=0.168.5",
+    "httpx2>=2.18.2",
+    "loguru>=0.8.0",
+    "neonize>=0.15.0",
+    "opentelemetry-exporter-otlp-proto-http>=1.46.2",
+    "opentelemetry-sdk>=1.46.2",
+    "phonenumbers>=9.0.46",
+    "pylibmagic>=0.5.0",
+    "segno>=1.6.6",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+bachataa-whatsapp = "bachataa_whatsapp:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+bachataa-agent = { workspace = true }

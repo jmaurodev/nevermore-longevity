@@ -1,0 +1,53 @@
+# Redis holds only cached answers. Everything else is in SQLite, so it is safe to delete.
+name: bachataa
+
+services:
+  redis:
+    image: redis:8.12.2-alpine
+    container_name: bachataa-redis
+    # When full, drops the answers unused for longest. A failed disk save must not stop writes.
+    command: >-
+      redis-server --maxmemory 64mb --maxmemory-policy allkeys-lru
+      --save 60 1 --stop-writes-on-bgsave-error no
+    ports:
+      # This computer only: it has no password. Not 6379, which a local Redis often uses.
+      - "127.0.0.1:6380:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+    mem_limit: 192m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  # Messages waiting for an answer. They are gone from it once answered or expired.
+  rabbitmq:
+    image: rabbitmq:4.4.2-management-alpine
+    container_name: bachataa-rabbitmq
+    # The data folder is named after the host, so a random name would lose the queue.
+    hostname: rabbitmq
+    environment:
+      # Read only when the volume is new. Without RABBITMQ_PASSWORD, nobody can log in.
+      RABBITMQ_DEFAULT_USER: bachataa
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-}
+    ports:
+      # This computer only: it holds private messages. The second is the management page.
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    restart: unless-stopped
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 30s
+      timeout: 15s
+      retries: 3
+      start_period: 60s
+      start_interval: 5s
+
+volumes:
+  redis-data:
+  rabbitmq-data:
