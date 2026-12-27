@@ -24,6 +24,7 @@ Only general claims sent as text or voice go to the jurors, never personal messa
 | WhatsApp connection, AI answers and verdicts | Real. It uses an unofficial WhatsApp client, so it is a proof of concept |
 | Medical sources | Real, looked up when a question is asked |
 | Kleros jurors, votes and rulings | **Simulated on this computer.** No real juror decides, and the ruling is set beforehand in `KLEROS_MOCK_RULING` |
+| One dispute on the Kleros test network | Real: [case 281](https://v2-testnet.kleros.builders/#/cases/281), about the agent's verdict on ivermectin and COVID-19 ([transaction](https://sepolia.arbiscan.io/tx/0x6186cfb6ca7d5f4968038d1d5767060267a39de3639c701092767f41c41c2765)). Filed by hand on December 27, 2026, not by the app. It had no ruling yet at that point |
 | Connection to the real Kleros Dispute Service | Written from its public documentation, but not tried yet, because it needs a key from Kleros |
 
 Verdicts are written by an AI model and can be wrong. Answers are information, not a diagnosis or medical advice.
@@ -56,7 +57,7 @@ The code keeps the original working name, `bachataa`, in package names, environm
 - `packages/agent`: the LangGraph agent (`bachataa_agent`)
 - `frontend`: the control dashboard
 - `apps/whatsapp`: connects the agent to WhatsApp and serves the dashboard ([how to run it](apps/whatsapp/README.md))
-- `apps/mcp`: lets other assistants check claims, over MCP ([how to run it](apps/mcp/README.md)). Built and tested, not online yet
+- `apps/mcp`: lets other assistants check claims, over MCP ([how to run it](apps/mcp/README.md)). Runs online on AWS Lightsail; callers need a key
 - `landing`: the public page, <https://nevermore-health.pages.dev>
 
 ## License

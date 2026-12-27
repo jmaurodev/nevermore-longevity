@@ -72,8 +72,10 @@ main>section.wrap:not(.hero){padding-block:clamp(3.5rem,7vw,5.5rem) 0}
 .panel{border-radius:1.25rem;padding:1.6rem}
 .panel ul{margin:0;padding-left:1.15rem;display:grid;gap:.5rem}
 .yes{background:var(--purple);color:#fff}
+.yes a{color:var(--yellow)}
 .sim{border:1.5px dashed var(--ink)}
 .cost{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:2rem;margin-top:2rem;align-items:start}
+.cost .next{grid-column:2;border-top:1.5px solid var(--line);padding-top:1.25rem}
 .figure{font-size:clamp(2rem,4vw,3rem);line-height:1.05;color:var(--purple)}
 .figure small{display:block;font:400 1rem/1.45 "Space Grotesk",sans-serif;letter-spacing:0;color:var(--soft);margin-top:.6rem}
 .intro{margin-top:1rem;max-width:42rem}
@@ -83,5 +85,5 @@ main>section.wrap:not(.hero){padding-block:clamp(3.5rem,7vw,5.5rem) 0}
 footer{display:flex;gap:2.5rem;align-items:center;margin-top:clamp(4rem,8vw,6.5rem);border-top:1.5px solid var(--line);padding-block:2.5rem 3rem}
 footer img{height:auto;flex-shrink:0}
 footer p+p{margin-top:.8rem}
-@media (max-width:56rem){.hero,.two,.cost{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:56rem){.cost .next{grid-column:1}.hero,.two,.cost{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:36rem){nav{display:none}.steps{grid-template-columns:minmax(0,1fr)}.row,footer{flex-direction:column;align-items:stretch}footer img{width:150px}.chat{min-height:30rem}}
