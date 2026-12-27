@@ -7,6 +7,7 @@ export interface Status {
   error: string | null
   /** Whether the Searches page is turned on. */
   show_searches: boolean
+  show_keywords: boolean
 }
 
 export interface Settings {

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 440" role="img" aria-label="Two ravens looking at the rod of Asclepius, perched on a capsule">
+  <style>
+    .ink{fill:#2a1445}.wing{fill:#7430c4}.eye,.snake-eye{fill:#fff3d6}
+    .rod{fill:#2a1445}.snake{fill:none;stroke:#7430c4;stroke-width:15;stroke-linecap:round}.head{fill:#7430c4}
+    .leg{fill:none;stroke:#2a1445;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+    .cap-a{fill:#7430c4}.cap-b{fill:#fff}.cap-line{fill:none;stroke:#2a1445;stroke-width:8}
+  </style>
+  <defs>
+    <g id="raven">
+      <path class="leg" d="M134 318V362M118 364h32M162 308V362M146 364h32"/>
+      <path class="ink" d="M22 392C34 318 58 252 98 202C112 184 108 166 118 144C130 116 168 108 186 134C200 138 212 148 219 166C206 163 196 165 186 168L190 184L181 186L188 204L180 206C192 252 184 304 142 328C112 344 84 352 66 376L56 404L48 384L36 408Z"/>
+      <path class="wing" d="M112 214C160 226 172 274 134 304C108 324 78 336 50 368C58 308 78 256 112 214Z"/>
+      <circle class="eye" cx="162" cy="143" r="7"/>
+    </g>
+  </defs>
+  <!-- Capsule -->
+  <path class="cap-a" d="M256 368H126a28 28 0 0 0 0 56H256Z"/>
+  <path class="cap-b" d="M256 368H386a28 28 0 0 1 0 56H256Z"/>
+  <path class="cap-line" d="M126 368H386a28 28 0 0 1 0 56H126a28 28 0 0 1 0-56ZM256 368v56"/>
+  <!-- Rod of Asclepius: a single snake. The short rods on top make it pass behind at every other turn -->
+  <rect class="rod" x="249" y="46" width="14" height="320" rx="4"/>
+  <circle class="rod" cx="256" cy="42" r="15"/>
+  <path class="snake" d="M238 353C244 348 250 346 256 344C296 332 296 296 256 284C216 272 216 236 256 224C296 212 296 176 256 164C222 154 218 116 250 106C262 102 270 100 278 98"/>
+  <path class="rod" d="M249 206h14v36h-14ZM249 326h14v40h-14Z"/>
+  <path class="head" d="M270 88C284 78 304 84 312 98C300 110 282 112 272 106Z"/>
+  <circle class="snake-eye" cx="291" cy="94" r="3.5"/>
+  <use xlink:href="#raven" href="#raven"/>
+  <use xlink:href="#raven" href="#raven" transform="matrix(-1 0 0 1 512 0)"/>
+</svg>

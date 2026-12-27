@@ -1,0 +1,8 @@
+# Only what the image needs. Never .env or data.
+*
+!pyproject.toml
+!uv.lock
+!packages
+!apps
+**/__pycache__
+**/.env*

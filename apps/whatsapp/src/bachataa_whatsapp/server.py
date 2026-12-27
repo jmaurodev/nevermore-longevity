@@ -54,8 +54,9 @@ class Status(BaseModel):
     qr: str | None
     account: str | None
     error: str | None
-    # Whether the dashboard has the Searches page.
+    # Whether the dashboard has the Searches and Keywords pages.
     show_searches: bool
+    show_keywords: bool
 
 
 def media_response(media: Media, range_header: str | None) -> Response:
@@ -236,6 +237,7 @@ def create_app(
             account=bot.account,
             error=bot.error,
             show_searches=config.show_searches,
+            show_keywords=config.show_keywords,
         )
 
     @app.get("/api/events", response_class=EventSourceResponse)
@@ -301,6 +303,8 @@ def create_app(
 
     @app.get("/api/keywords")
     async def get_keywords(request: Request) -> list[Keyword]:
+        if not config.show_keywords:
+            raise HTTPException(404, "Keywords are turned off")
         await record_view(request, "keywords.view")
         messages = await app.state.messages.translations()
         # It goes through every message: not on the event loop.

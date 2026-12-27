@@ -56,6 +56,8 @@ The code keeps the original working name, `bachataa`, in package names, environm
 - `packages/agent`: the LangGraph agent (`bachataa_agent`)
 - `frontend`: the control dashboard
 - `apps/whatsapp`: connects the agent to WhatsApp and serves the dashboard ([how to run it](apps/whatsapp/README.md))
+- `apps/mcp`: lets other assistants check claims, over MCP ([how to run it](apps/mcp/README.md)). Built and tested, not online yet
+- `landing`: the public page, <https://nevermore-health.pages.dev>
 
 ## License
 

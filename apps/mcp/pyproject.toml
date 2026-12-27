@@ -1,0 +1,22 @@
+[project]
+name = "nevermore-mcp"
+version = "0.1.0"
+description = "MCP service that lets other assistants check health claims with Nevermore"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "bachataa-agent",
+    "loguru>=0.8.0",
+    "mcp>=2.4.1",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+nevermore-mcp = "nevermore_mcp:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+bachataa-agent = { workspace = true }

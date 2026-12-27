@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nevermore: check health claims on WhatsApp</title>
+<meta name="description" content="Send a health claim on WhatsApp. Nevermore looks it up in real medical sources and answers with a verdict you can check.">
+<meta name="theme-color" content="#fff3d6">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="#top"><img src="favicon.svg" alt="" width="34" height="34">Nevermore</a>
+  <nav aria-label="Page">
+    <a href="#search">Search studies</a>
+    <a href="#how">How it works</a>
+    <a href="#real">What is real</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div class="pitch">
+      <h1>Check before you take it.</h1>
+      <p class="lead">Someone forwards you a miracle cure. Send it to Nevermore on WhatsApp and get a verdict, with the medical sources to check it yourself.</p>
+      <p class="pick" id="pick">Try a claim</p>
+      <div class="claims" role="group" aria-labelledby="pick" id="claims"></div>
+      <p class="small">These are real answers from our agent, recorded on December 27, 2026. The jurors are simulated.</p>
+    </div>
+    <div class="chat">
+      <div class="chat-top"><img src="favicon.svg" alt="" width="30" height="30"><span><b>Nevermore</b><small id="state">Recorded demo</small></span>
+        <button type="button" id="replay">Replay</button></div>
+      <div class="log" id="log" role="log" aria-label="Demo conversation" tabindex="0"><noscript>Turn on JavaScript to see the demo.</noscript></div>
+    </div>
+  </section>
+
+  <section class="band" id="search">
+    <div class="wrap">
+      <h2>Look up your own claim</h2>
+      <p>This searches PubMed live, the US library of medical research, and puts reviews of many studies first. It shows the studies. The verdict comes from the agent on WhatsApp.</p>
+      <form id="form">
+        <label for="claim">Health claim</label>
+        <div class="row"><input id="claim" name="claim" maxlength="150" required autocomplete="off" placeholder="Does creatine improve memory?"><button type="submit">Search PubMed</button></div>
+        <p class="small">Your words go to PubMed, so leave out personal details.</p>
+      </form>
+      <div id="results" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="how">
+    <h2>An answer now, a second opinion after</h2>
+    <ol class="steps">
+      <li><h3>You ask</h3><p>Send a claim as text, a voice message or a screenshot. There is no new app to learn.</p></li>
+      <li><h3>The agent checks</h3><p>It reads PubMed, NCCIH fact sheets and openFDA, then replies with a verdict, a risk level and links.</p></li>
+      <li><h3>Jurors review</h3><p>They judge whether the sources support the verdict, following the process of Kleros. Personal data is removed first.</p></li>
+      <li><h3>Everyone hears back</h3><p>All who asked get the ruling. The next person with the same question gets the saved answer in about a second.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="real">
+    <h2>What is real today</h2>
+    <div class="two">
+      <div class="panel yes"><h3>Working</h3><ul>
+        <li>The agent, its verdicts and its medical sources</li>
+        <li>The WhatsApp connection, as a proof of concept on an unofficial client</li>
+        <li>Saved answers, removal of personal data and a check for abusive wording</li>
+        <li>A private dashboard with an audit trail</li></ul></div>
+      <div class="panel sim"><h3>Simulated</h3><ul>
+        <li>The jurors, their votes and the ruling, which is set beforehand</li>
+        <li>The Kleros service. We built its connection from the public documentation and have not tried it with a real key yet</li></ul></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="cost">
+    <h2>Made to be affordable</h2>
+    <div class="cost">
+      <p class="figure">0.0008 ETH<small>for three jurors in the Kleros AI court, plus network fees</small></p>
+      <p>A question answered once can serve everybody who asks it later. Our plan is to keep checks free for people, send only contested claims to real jurors, and cover those fees with grants and health partners. The code is open source, so any community can run its own.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="goals">
+    <h2>In line with the UN goals</h2>
+    <p class="intro">Nevermore works toward three of the 17 Sustainable Development Goals of the United Nations.</p>
+    <ul class="goals">
+      <li><b>3</b><div><h3>Good health and well-being</h3><p>People can check a claim before they risk their health on it.</p></div></li>
+      <li><b>9</b><div><h3>Industry, innovation and infrastructure</h3><p>Open-source code that other communities can run and build on.</p></div></li>
+      <li><b>16</b><div><h3>Peace, justice and strong institutions</h3><p>Public access to information, with sources shown and verdicts open to challenge.</p></div></li>
+    </ul>
+    <p class="small">This is our own view of where the project contributes. The United Nations has not reviewed or endorsed it.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <img src="mascot.svg" alt="Two ravens looking at the rod of Asclepius, perched on a capsule" width="190" height="163">
+  <div>
+    <p><b>Nevermore gives information, not a diagnosis.</b> Verdicts are written by an AI model and can be wrong. Do not stop or start a treatment because of them. Ask a doctor or pharmacist.</p>
+    <p>Made for the ETHChiangmai &amp; Longevity Hackathon 2026. Not affiliated with Kleros, WhatsApp or the US National Library of Medicine. <a href="https://github.com/jmaurodev/bachataa">Source code</a>, GPL-3.0.</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -36,8 +36,9 @@ class WhatsAppConfig(BaseConfig):
     user_whatsapp: Annotated[list[PhoneNumber], NoDecode, BeforeValidator(_split)] = []
     bachataa_port: int = Field(default=8000, ge=1, le=65535)
     bachataa_data_dir: Path = Path("data")
-    # Whether the dashboard has the Searches page.
+    # Whether the dashboard has the Searches and Keywords pages.
     show_searches: bool = True
+    show_keywords: bool = True
 
     # Certificate and private key (PEM) of the dashboard. None: plain HTTP.
     bachataa_tls_cert: FilePath | None = None

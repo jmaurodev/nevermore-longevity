@@ -25,65 +25,65 @@
   }
 }
 
-/* 60% light neutral (background, card), 30% ink and quiet surfaces (foreground, muted, border)
-   and 10% blue (primary, secondary), only for what can be pressed, is chosen, or is ours.
-   The cream, ink, blues and green come from ethchiangmai.com. */
+/* 60% cream (background, card), 30% dark violet and quiet surfaces (foreground, muted, border)
+   and 10% purple and yellow (primary, secondary), only for what can be pressed, is chosen, or
+   is ours. The colors come from the slides of the ETHChiangmai & Longevity Hackathon 2026. */
 :root {
   color-scheme: light dark;
   --radius: 0.75rem;
-  --background: #fdf9f5;
-  --foreground: #0d0918;
-  --card: #ffffff;
-  --card-foreground: #0d0918;
-  --primary: #0536b6;
+  --background: #fff3d6;
+  --foreground: #2a1445;
+  --card: #fffdf8;
+  --card-foreground: #2a1445;
+  --primary: #7430c4;
   --primary-foreground: #ffffff;
-  --secondary: #e6edfa;
-  --secondary-foreground: #0d0918;
-  --muted: #f6f1ec;
-  --muted-foreground: #5d5a66;
+  --secondary: #ffd75e;
+  --secondary-foreground: #2a1445;
+  --muted: #f9ebcf;
+  --muted-foreground: #625370;
   --destructive: #b3202f;
-  --success: #01734f;
-  --border: #e9e2db;
-  --input: #8a8580;
-  --ring: #4068ff;
-  /* Only for charts. Checked for colour blindness on the card colour. */
-  --chart-hit: #4068ff;
+  --success: #016a49;
+  --border: #e6d6b8;
+  --input: #8a7a86;
+  --ring: #9a5be6;
+  /* Only for charts. */
+  --chart-hit: #7430c4;
   --chart-miss: #c98a12;
   /* One hue for a heat map, from none to most. */
-  --heat-0: #ece6e0;
-  --heat-1: #c3d3fb;
-  --heat-2: #91adf9;
-  --heat-3: #5c83f7;
-  --heat-4: #2a55dd;
-  --heat-5: #0536b6;
+  --heat-0: #eee0c6;
+  --heat-1: #e0cdf7;
+  --heat-2: #c4a2ee;
+  --heat-3: #a573e0;
+  --heat-4: #8748d0;
+  --heat-5: #5f22a8;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0c0d12;
-    --foreground: #f7f3ef;
-    --card: #15171e;
-    --card-foreground: #f7f3ef;
-    --primary: #8fd3ff;
-    --primary-foreground: #0c0d12;
-    --secondary: #1d2c47;
-    --secondary-foreground: #f7f3ef;
-    --muted: #1f222b;
-    --muted-foreground: #a9adb8;
+    --background: #170b28;
+    --foreground: #fff3d6;
+    --card: #241239;
+    --card-foreground: #fff3d6;
+    --primary: #ffd75e;
+    --primary-foreground: #2a1445;
+    --secondary: #4c2585;
+    --secondary-foreground: #fff3d6;
+    --muted: #301b4a;
+    --muted-foreground: #c0b0d0;
     --destructive: #ff9a9a;
     --success: #7fd9ab;
-    --border: #2b2f3a;
-    --input: #737986;
-    --ring: #8fd3ff;
-    --chart-hit: #5d7ef9;
+    --border: #432c60;
+    --input: #8d7ba3;
+    --ring: #ffd75e;
+    --chart-hit: #a573e0;
     --chart-miss: #c98a12;
     /* One hue for a heat map, from none to most. */
-    --heat-0: #2b2f3a;
-    --heat-1: #23428a;
-    --heat-2: #2f5fc4;
-    --heat-3: #4f86ee;
-    --heat-4: #7bb0fb;
-    --heat-5: #b5e0ff;
+    --heat-0: #432c60;
+    --heat-1: #56309a;
+    --heat-2: #7440c4;
+    --heat-3: #9563dc;
+    --heat-4: #b88cf0;
+    --heat-5: #e0cdf7;
   }
 }
 

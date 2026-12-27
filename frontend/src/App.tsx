@@ -78,12 +78,12 @@ const parseNumbers = (text: string) =>
     .filter(Boolean)
 
 const PAGES = [
+  { id: 'process', label: 'How it works', icon: RouteIcon },
   { id: 'assistant', label: 'Assistant', icon: BotIcon },
   { id: 'conversations', label: 'Conversations', icon: MessagesSquareIcon },
   { id: 'keywords', label: 'Keywords', icon: CloudIcon },
   { id: 'searches', label: 'Searches', icon: EarthIcon },
   { id: 'disputes', label: 'Disputes', icon: ScaleIcon },
-  { id: 'process', label: 'How it works', icon: RouteIcon },
   { id: 'cache', label: 'Cache', icon: DatabaseIcon },
   { id: 'queue', label: 'Queue', icon: ListOrderedIcon },
 ] as const
@@ -102,7 +102,8 @@ function App() {
   const [messagesVersion, setMessagesVersion] = useState(0)
   const [systemVersion, setSystemVersion] = useState(0)
   const [savedPage, setPage] = useSaved<Page>('page', 'assistant', isPage)
-  const hidden = (id: string) => id === 'searches' && !status?.show_searches
+  const hidden = (id: string) =>
+    (id === 'searches' && !status?.show_searches) || (id === 'keywords' && !status?.show_keywords)
   // It can be turned off while it is the remembered page.
   const page = status && hidden(savedPage) ? 'assistant' : savedPage
   usePageScroll(page)

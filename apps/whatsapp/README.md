@@ -164,6 +164,7 @@ Read from the environment or from `.env` in the repository root.
 | `KLEROS_URL` | the service's address | Address of the Dispute Service |
 | `KLEROS_CHAIN` | `arbitrum-sepolia-testnet` | Where disputes are read. `arbitrum-one` is the real network, with real costs |
 | `SHOW_SEARCHES` | `true` | `false` hides the Searches page and turns off its API. Nothing is deleted |
+| `SHOW_KEYWORDS` | `true` | The same for the Keywords page |
 | `BACHATAA_DATA_DIR` | `data` | Folder for the SQLite files and the log |
 
 `data/whatsapp.sqlite3` holds the WhatsApp session: anyone with it can use the account. `data/agent.sqlite3` holds conversation memory. `data/settings.sqlite3` holds the dashboard settings, and `data/messages.sqlite3` incoming messages with their translations and recordings, and the bot's replies. Nothing is deleted from it automatically.
